@@ -232,7 +232,26 @@ const wdhGoogleTagManagerEnhanced = {
   setupBuildGTMScriptURL: function () {
     this.settings.gtmscript_url = 'https://' + this.settings.transportURL + '/gtm.js?id=' + this.settings.gtmId;
   },
+  isGTMAlreadyLoaded: function () {
+    var gtmId = this.settings.gtmId;
+    if (!gtmId) return false;
+
+    // Outro script (ex.: SDK da Trasty no checkout custom ou GTM nativo da VTEX) já carregou este container
+    if (window.google_tag_manager?.[gtmId]) return true;
+
+    var scripts = document.querySelectorAll('script[src*="gtm.js"]');
+    return Array.prototype.some.call(scripts, function (script) {
+      return script.src?.indexOf('id=' + encodeURIComponent(gtmId)) > -1;
+    });
+  },
   setupScriptInjection: function () {
+    if (!this.settings.gtmId) return;
+
+    if (this.isGTMAlreadyLoaded()) {
+      console.log('Google Tag Manager Enhanced: ' + this.settings.gtmId + ' já carregado, injeção ignorada');
+      return;
+    }
+
     window.dataLayer = window.dataLayer || [];
     (function (w, d, s, l, i, tu) {
       w[l] = w[l] || []; w[l].push({

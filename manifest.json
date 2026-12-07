@@ -89,6 +89,13 @@
         "host": "pipeline.trasty.io",
         "path": "/*"
       }
+    },
+    {
+      "name": "outbound-access",
+      "attrs": {
+        "host": "www.google-analytics.com",
+        "path": "/*"
+      }
     }
   ],
   "settingsSchema": {
@@ -130,6 +137,12 @@
         "title": "Allow send Order Placed by Server Side",
         "description": "Remember to remove GA4 purchase conversions on GTM Web",
         "type": "boolean"
+      },
+      "sendRefundOnCancel": {
+        "title": "Send GA4 refund for canceled orders",
+        "description": "Sends a GA4 refund event via Measurement Protocol when an order is canceled, using the order group as transaction_id. Requires Metric ID and Measurement Protocol App Key.",
+        "type": "boolean",
+        "default": false
       },
       "enableCheckoutTracking": {
         "title": "Enable Checkout Tracking",

@@ -8,6 +8,7 @@ export interface IAppSettings {
   ga4PropertyId: string,
   ga4MeasurementProtocolAPI: string,
   sendOrderPlacedOnServerSide: boolean,
+  sendRefundOnCancel: boolean,
   apiKey: string,
   apiUrl: string
 }
