@@ -6,6 +6,7 @@ import {
 
 import { TrastyApi } from './trasty'
 import { OMSEnhanced } from './omsEnhanced'
+import { GA4MeasurementProtocol } from './ga4MeasurementProtocol'
 
 // Extend the default IOClients implementation with our own custom clients.
 export class Clients extends IOClients {
@@ -20,5 +21,8 @@ export class Clients extends IOClients {
   }
   public get OMSEnhanced() {
     return this.getOrSet('OMSEnhanced', OMSEnhanced)
+  }
+  public get GA4MeasurementProtocol() {
+    return this.getOrSet('GA4MeasurementProtocol', GA4MeasurementProtocol)
   }
 }

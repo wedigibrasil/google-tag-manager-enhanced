@@ -32,6 +32,10 @@
     "onInvoiced": {
       "sender": "vtex.orders-broadcast",
       "topics": ["invoiced"]
+    },
+    "onCanceled": {
+      "sender": "vtex.orders-broadcast",
+      "topics": ["canceled"]
     }
   }
 }
